@@ -1,6 +1,6 @@
 import { getPubs, getRoutes } from '@/lib/db';
 import { notFound } from 'next/navigation';
-import RouteView from './RouteView';
+import RouteView from './RouteViewClient';
 
 export default async function RoutePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
