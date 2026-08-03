@@ -40,5 +40,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local data (file-based storage for dev)
-/data
+.env*.local

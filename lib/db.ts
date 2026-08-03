@@ -20,8 +20,17 @@ export interface SavedRoute {
   updatedAt?: string;
 }
 
-function isVercel() {
+import pubsSeed from '../data/pubs.json';
+import routesSeed from '../data/routes.json';
+
+function hasRedis() {
   return !!(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL);
+}
+
+// On Vercel without Redis the filesystem is read-only and data/ isn't deployed,
+// so serve the JSON committed to the repo (baked in at build time) and reject writes.
+function isReadOnlyDeployment() {
+  return !!process.env.VERCEL && !hasRedis();
 }
 
 function getRedisConfig() {
@@ -69,19 +78,25 @@ async function writeRedis<T>(key: string, data: T): Promise<void> {
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export async function getPubs(): Promise<Pub[]> {
-  return isVercel() ? readRedis<Pub[]>('pubs') : readFile<Pub[]>('pubs');
+  if (hasRedis()) return readRedis<Pub[]>('pubs');
+  if (isReadOnlyDeployment()) return pubsSeed as Pub[];
+  return readFile<Pub[]>('pubs');
 }
 
 export async function setPubs(pubs: Pub[]): Promise<void> {
-  if (isVercel()) await writeRedis('pubs', pubs);
+  if (hasRedis()) await writeRedis('pubs', pubs);
+  else if (isReadOnlyDeployment()) throw new Error('read-only deployment');
   else await writeFile('pubs', pubs);
 }
 
 export async function getRoutes(): Promise<SavedRoute[]> {
-  return isVercel() ? readRedis<SavedRoute[]>('routes') : readFile<SavedRoute[]>('routes');
+  if (hasRedis()) return readRedis<SavedRoute[]>('routes');
+  if (isReadOnlyDeployment()) return routesSeed as SavedRoute[];
+  return readFile<SavedRoute[]>('routes');
 }
 
 export async function setRoutes(routes: SavedRoute[]): Promise<void> {
-  if (isVercel()) await writeRedis('routes', routes);
+  if (hasRedis()) await writeRedis('routes', routes);
+  else if (isReadOnlyDeployment()) throw new Error('read-only deployment');
   else await writeFile('routes', routes);
 }

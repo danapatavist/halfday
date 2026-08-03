@@ -162,6 +162,7 @@ export default function PubMap() {
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const markerRefs = useRef(new Map<number, L.Marker>());
 
   const enrichedStops = stops
     .map((s) => ({ ...s, pub: pubs.find((p) => p.id === s.pubId) }))
@@ -362,6 +363,13 @@ export default function PubMap() {
     await fetch("/api/pubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify([newPub]) });
     setPubs((prev) => [...prev, newPub]);
     setPendingPin(null); setNewPubName(""); setAddMode(false);
+  }
+
+  function focusPub(pub: Pub) {
+    setMobileOpen(false);
+    const map = mapRef.current;
+    if (map) map.flyTo([pub.lat, pub.lon], Math.max(map.getZoom(), 16));
+    markerRefs.current.get(pub.id)?.openPopup();
   }
 
   async function deleteCustomPub(id: number) {
@@ -690,20 +698,16 @@ export default function PubMap() {
                 const order = stopOrderMap.get(pub.id);
                 const color = order !== undefined ? gradientColor(order - 1, enrichedStops.length) : undefined;
                 return (
-                  <li key={pub.id} className="flex items-center gap-2 px-3 py-2 text-sm border-b border-gray-50">
+                  <li key={pub.id} className="flex items-center gap-2 px-3 py-2 text-sm border-b border-gray-50 hover:bg-gray-50 cursor-pointer" onClick={() => focusPub(pub)}>
                     <span className="flex-1 truncate text-gray-700">
                       {pub.name}
-                      {pub.custom && <span className="ml-1 text-xs text-violet-500">(custom)</span>}
                     </span>
                     {order !== undefined && (
                       <span style={{ background: color }} className="w-5 h-5 rounded-full text-white text-xs flex items-center justify-center flex-shrink-0 font-bold">{order}</span>
                     )}
-                    {/* Only custom pubs can be deleted */}
-                    {pub.custom && (
-                      <button onClick={() => deleteCustomPub(pub.id)} title="Delete custom pub" className="p-1 rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors">
-                        <Trash2 size={14} />
-                      </button>
-                    )}
+                    <button onClick={(e) => { e.stopPropagation(); deleteCustomPub(pub.id); }} title="Delete pub" className="p-1 rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors">
+                      <Trash2 size={14} />
+                    </button>
                   </li>
                 );
               })}
@@ -772,12 +776,11 @@ export default function PubMap() {
                 <Marker
                   key={pub.id} position={[pub.lat, pub.lon]}
                   icon={order !== undefined ? routeIcon(order, color!) : dotIcon}
-                  eventHandlers={{ click: () => { if (!stopIds.has(pub.id)) addToRoute(pub.id); } }}
+                  ref={(m) => { if (m) markerRefs.current.set(pub.id, m); else markerRefs.current.delete(pub.id); }}
                 >
                   <Popup>
                     <div className="text-sm space-y-1">
                       <strong>{pub.name}</strong>
-                      {pub.custom && <span className="ml-1 text-xs text-violet-600">(custom)</span>}
                       {stopIds.has(pub.id) ? (
                         <button onClick={() => removeFromRoute(pub.id)} className="block text-xs text-red-500 underline">Remove from route</button>
                       ) : (

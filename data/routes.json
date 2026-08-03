@@ -1,0 +1,60 @@
+[
+  {
+    "name": "NR3 Beer Mile",
+    "stops": [
+      {
+        "pubId": 1785757143511,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757483134,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757376150,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757906386,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757345146,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757648333,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757317949,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757608327,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757569717,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757588254,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      }
+    ],
+    "id": "nr3-beer-mile-e0p4",
+    "createdAt": "2026-08-03T11:51:01.538Z",
+    "updatedAt": "2026-08-03T12:02:20.860Z"
+  }
+]
