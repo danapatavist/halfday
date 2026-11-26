@@ -268,7 +268,7 @@
   },
   {
     "id": 9517147448,
-    "name": "Revolución de Cuba",
+    "name": "Revoluci\u00f3n de Cuba",
     "lat": 52.6303052,
     "lon": 1.2981825,
     "amenity": "bar"
@@ -1181,6 +1181,34 @@
     "name": "Boom Battle Bar",
     "lat": 52.6266866,
     "lon": 1.2956519,
+    "amenity": "bar"
+  },
+  {
+    "id": 4000103337946,
+    "name": "Dead Wax",
+    "lat": 52.631047,
+    "lon": 1.2952413,
+    "amenity": "bar"
+  },
+  {
+    "id": 4000163413197,
+    "name": "The Garnet",
+    "lat": 52.628125,
+    "lon": 1.2928515,
+    "amenity": "pub"
+  },
+  {
+    "id": 4000170764586,
+    "name": "The Lord Rosebery",
+    "lat": 52.6443603,
+    "lon": 1.2952549,
+    "amenity": "pub"
+  },
+  {
+    "id": 4001536999556,
+    "name": "Sir Toby's Beers",
+    "lat": 52.6287905,
+    "lon": 1.2928759,
     "amenity": "bar"
   }
 ]

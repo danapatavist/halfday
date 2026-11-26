@@ -116,7 +116,7 @@
         "closeTime": "23:00"
       },
       {
-        "pubId": 1785757164226,
+        "pubId": 4000163413197,
         "openTime": "11:00",
         "closeTime": "23:00"
       },
@@ -136,7 +136,12 @@
         "closeTime": "23:00"
       },
       {
-        "pubId": 4000122732861,
+        "pubId": 4000170761255,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 6126066669,
         "openTime": "11:00",
         "closeTime": "23:00"
       },
@@ -158,7 +163,7 @@
     ],
     "id": "16-december-686p",
     "createdAt": "2026-11-26T14:23:04.297Z",
-    "updatedAt": "2026-11-26T14:38:31.217Z"
+    "updatedAt": "2026-11-26T14:52:11.502Z"
   },
   {
     "name": "Bell Crawl",

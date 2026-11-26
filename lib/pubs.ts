@@ -18,11 +18,6 @@ function normaliseName(name: string): string {
 
 const SAME_PUB_METRES = 200;
 
-// One mapper writes "Dead Wax", another "Dead Wax Social", 3m apart; likewise
-// "Sir Toby's Beer"/"Sir Toby's Beers" and "The Garnet"/"The Sir Garnet".
-// Within this range, one name containing the other means one place.
-const SAME_DOORWAY_METRES = 60;
-
 function metresApart(a: PubLike, b: PubLike): number {
   const R = 6371000;
   const toRad = (d: number) => (d * Math.PI) / 180;
@@ -38,24 +33,19 @@ function metresApart(a: PubLike, b: PubLike): number {
  * True when `candidate` is already in `kept` — same id, or same name within
  * 200m (two genuinely different pubs sharing a name are further apart).
  */
+/**
+ * ⚠️ Only an EXACT name match counts, deliberately. A containment rule once
+ * merged "The Garnet" into "The Sir Garnet" and "Dead Wax" into "Dead Wax
+ * Social" — Dan confirmed those are separate venues, metres apart. Norwich
+ * has real pubs sharing a doorway, so proximity alone is never enough.
+ */
 export function isDuplicatePub(candidate: PubLike, kept: PubLike[]): boolean {
   const name = normaliseName(candidate.name);
-  return kept.some((p) => {
-    if (p.id === candidate.id) return true;
-    const other = normaliseName(p.name);
-    const gap = metresApart(p, candidate);
-    if (other === name) return gap <= SAME_PUB_METRES;
-    // Near-identical names at the same doorway: one contains the other, or they
-    // differ only by a trailing "s".
-    if (gap > SAME_DOORWAY_METRES) return false;
-    const a = other.replace(/s$/, '');
-    const b = name.replace(/s$/, '');
-    return (
-      a === b ||
-      a.startsWith(`${b} `) || b.startsWith(`${a} `) ||
-      a.endsWith(` ${b}`) || b.endsWith(` ${a}`)   // "The Garnet" vs "The Sir Garnet"
-    );
-  });
+  return kept.some(
+    (p) =>
+      p.id === candidate.id ||
+      (normaliseName(p.name) === name && metresApart(p, candidate) <= SAME_PUB_METRES),
+  );
 }
 
 /** Earlier lists win, so a curated pub always beats its OSM twin. */
