@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Polyline, useMap } from "react-leaflet";
 import L from "leaflet";
+import { mergePubs } from "../../lib/pubs";
 
 interface Pub { id: number; name: string; lat: number; lon: number; }
 interface RouteStop { pubId: number; openTime: string; closeTime: string; }
@@ -84,11 +85,7 @@ export default function MobileApp() {
       fetch('/api/pubs/osm').then(r => r.json()).catch(() => []),
     ]).then(([routesData, pubsData, osmData]) => {
       setRoutes(routesData);
-      const seen = new Set<number>();
-      const merged: Pub[] = [];
-      for (const p of [...pubsData, ...osmData]) {
-        if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); }
-      }
+      const merged = mergePubs(pubsData, osmData) as Pub[];
       setPubs(merged);
       setLoading(false);
       // Fetch stats for each route

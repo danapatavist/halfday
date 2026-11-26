@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-leaflet";
 import L from "leaflet";
+import { mergePubs, newPubsOnly } from '../../../lib/pubs';
 
 interface Pub {
   id: number;
@@ -48,19 +49,12 @@ async function fetchAllPubs(): Promise<Pub[]> {
       fetch('/api/pubs').then(r => r.json() as Promise<Pub[]>).catch(() => [] as Pub[]),
       fetch('/api/pubs/osm').then(r => r.json() as Promise<Pub[]>).catch(() => [] as Pub[]),
     ]);
-    const seen = new Set<number>();
-    const merged: Pub[] = [];
-    for (const p of [...stored, ...osm]) {
-      if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); }
-    }
+    const merged = mergePubs(stored, osm) as Pub[];
     if (osm.length === 0) {
       fetch('/api/pubs/osm', { method: 'POST' })
         .then(r => r.json() as Promise<Pub[]>)
         .then(fresh => {
-          if (fresh.length > 0) {
-            const ids = new Set(merged.map(p => p.id));
-            merged.push(...fresh.filter(p => !ids.has(p.id)));
-          }
+          merged.push(...newPubsOnly(fresh, merged));
         }).catch(() => {});
     }
     return merged;

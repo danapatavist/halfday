@@ -56,5 +56,429 @@
     "id": "nr3-beer-mile-e0p4",
     "createdAt": "2026-08-03T11:51:01.538Z",
     "updatedAt": "2026-08-03T12:02:20.860Z"
+  },
+  {
+    "name": "16 December",
+    "stops": [
+      {
+        "pubId": 4000136363795,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000116120896,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000108415768,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000169957628,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000171391061,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1378091033,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000116597787,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 9517147447,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1795703549402,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1795703541070,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757143511,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757164226,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1795703605997,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 5000002266583,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170320268,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000122732861,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000122732863,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119331012,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170315605,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      }
+    ],
+    "id": "16-december-686p",
+    "createdAt": "2026-11-26T14:23:04.297Z",
+    "updatedAt": "2026-11-26T14:38:31.217Z"
+  },
+  {
+    "name": "Bell Crawl",
+    "stops": [
+      {
+        "pubId": 4001036300491,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000128738264,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000135964026,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757164226,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757143511,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000171401299,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119611031,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119768749,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000138504756,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000138504797,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000138504789,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1795703549402,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000169965356,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000160941197,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000123035165,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757483134,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757376150,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757906386,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000112817872,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119604430,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      }
+    ],
+    "id": "bell-crawl-h6m3",
+    "createdAt": "2026-11-26T14:42:35.051Z"
+  },
+  {
+    "name": "Glass House Crawl",
+    "stops": [
+      {
+        "pubId": 4000119604430,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757376150,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757906386,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000112817872,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000171371220,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000116597787,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000168155454,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170639760,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000120680941,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119559987,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000124952109,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000136363795,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119611320,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119731887,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000129538556,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119476679,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000128989763,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119331012,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170315605,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170320268,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      }
+    ],
+    "id": "glass-house-crawl-i9xq",
+    "createdAt": "2026-11-26T14:42:35.089Z"
+  },
+  {
+    "name": "Queen of Iceni Crawl",
+    "stops": [
+      {
+        "pubId": 4000136363795,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000124952109,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119559987,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170639760,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000120680941,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000168155454,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000116597787,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000171371220,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000119604430,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757376150,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757906386,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000112817872,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757345146,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757677076,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 1785757667535,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000170325077,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000171223674,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000123870345,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000108415768,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      },
+      {
+        "pubId": 4000166345378,
+        "openTime": "11:00",
+        "closeTime": "23:00"
+      }
+    ],
+    "id": "queen-of-iceni-crawl-dkdq",
+    "createdAt": "2026-11-26T14:42:35.103Z"
   }
 ]

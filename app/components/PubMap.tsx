@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { Clock, Trash2, Plus, Save, X, Share2, Printer, ArrowLeft } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMapEvents, useMap } from "react-leaflet";
 import L from "leaflet";
+import { mergePubs, newPubsOnly } from "../../lib/pubs";
 
 interface Pub {
   id: number;
@@ -39,6 +40,15 @@ const dotIcon = L.divIcon({
   html: `<div style="width:26px;height:26px;background:#d97706;border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.45);font-size:13px;line-height:1;">🍺</div>`,
   iconSize: [26, 26],
   iconAnchor: [13, 13],
+});
+
+// Shown while a route is being designed: every pub NOT yet in the route, dimmed.
+// Clicking one adds it as the next stop.
+const fadedDotIcon = L.divIcon({
+  className: "",
+  html: `<div style="width:22px;height:22px;background:#d97706;border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.3);font-size:11px;line-height:1;opacity:0.45;cursor:pointer;">🍺</div>`,
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
 });
 
 const pendingIcon = L.divIcon({
@@ -202,16 +212,22 @@ export default function PubMap() {
       fetch("/api/pubs").then((r) => r.json()),
       fetch("/api/routes").then((r) => r.json()),
     ])
-      .then(([pubsData, routesData]) => { setPubs(pubsData); setSavedRoutes(routesData); setLoading(false); })
-      .catch(() => setLoading(false));
+      .then(async ([pubsData, routesData]: [Pub[], SavedRoute[]]) => {
+        const stored = mergePubs(pubsData) as Pub[];
+        setPubs(stored);
+        setSavedRoutes(routesData);
+        setLoading(false);
 
-    fetchOSMPubs().then((osmPubs) => {
-      fetch("/api/pubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(osmPubs) });
-      setPubs((prev) => {
-        const existingIds = new Set(prev.map((p) => p.id));
-        return [...prev, ...osmPubs.filter((p) => !existingIds.has(p.id))];
-      });
-    }).catch(() => {});
+        // OSM pubs are merged in after, and only the genuinely new ones are
+        // saved: a hand-added pub must never gain an OSM twin.
+        const osmPubs = await fetchOSMPubs();
+        const fresh = newPubsOnly(osmPubs, stored);
+        if (fresh.length > 0) {
+          fetch("/api/pubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fresh) });
+          setPubs((prev) => [...prev, ...fresh]);
+        }
+      })
+      .catch(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -769,25 +785,32 @@ export default function PubMap() {
             <MapRefCapture mapRef={mapRef} />
             <MapClickHandler addMode={addMode} onMapClick={handleMapClick} />
             <FitToStops pubs={enrichedStops.map((s) => s.pub)} />
-            {pubs.filter((p) => (isEditing || previewRouteId) ? stopIds.has(p.id) : true).map((pub) => {
+            {/* Preview still shows the route alone; while EDITING every pub stays
+                on the map, dimmed, so the next stop can be picked by clicking it. */}
+            {pubs.filter((p) => previewRouteId ? stopIds.has(p.id) : true).map((pub) => {
               const order = stopOrderMap.get(pub.id);
               const color = order !== undefined ? gradientColor(order - 1, enrichedStops.length) : undefined;
+              const isFaded = isEditing && order === undefined;
               return (
                 <Marker
                   key={pub.id} position={[pub.lat, pub.lon]}
-                  icon={order !== undefined ? routeIcon(order, color!) : dotIcon}
+                  icon={order !== undefined ? routeIcon(order, color!) : isFaded ? fadedDotIcon : dotIcon}
+                  title={isFaded ? `Add ${pub.name} as stop ${stops.length + 1}` : pub.name}
+                  eventHandlers={isFaded ? { click: () => addToRoute(pub.id) } : {}}
                   ref={(m) => { if (m) markerRefs.current.set(pub.id, m); else markerRefs.current.delete(pub.id); }}
                 >
-                  <Popup>
-                    <div className="text-sm space-y-1">
-                      <strong>{pub.name}</strong>
-                      {stopIds.has(pub.id) ? (
-                        <button onClick={() => removeFromRoute(pub.id)} className="block text-xs text-red-500 underline">Remove from route</button>
-                      ) : (
-                        <button onClick={() => addToRoute(pub.id)} className="block text-xs text-amber-600 underline">Add to route</button>
-                      )}
-                    </div>
-                  </Popup>
+                  {!isFaded && (
+                    <Popup>
+                      <div className="text-sm space-y-1">
+                        <strong>{pub.name}</strong>
+                        {stopIds.has(pub.id) ? (
+                          <button onClick={() => removeFromRoute(pub.id)} className="block text-xs text-red-500 underline">Remove from route</button>
+                        ) : (
+                          <button onClick={() => addToRoute(pub.id)} className="block text-xs text-amber-600 underline">Add to route</button>
+                        )}
+                      </div>
+                    </Popup>
+                  )}
                 </Marker>
               );
             })}

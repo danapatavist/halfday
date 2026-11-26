@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getPubs, setPubs, type Pub } from '@/lib/db';
+import { newPubsOnly } from '@/lib/pubs';
 
 export async function GET() {
   try {
@@ -15,8 +16,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const toAdd: Pub[] = Array.isArray(body) ? body : [body];
     const pubs = await getPubs();
-    const existingIds = new Set(pubs.map((p) => p.id));
-    const newPubs = toAdd.filter((p) => !existingIds.has(p.id));
+    // Enforced here, not just in the UI: nothing reaches the file twice.
+    const newPubs = newPubsOnly(toAdd, pubs);
     if (newPubs.length > 0) await setPubs([...pubs, ...newPubs]);
     return NextResponse.json({ added: newPubs.length }, { status: 201 });
   } catch (e) {
